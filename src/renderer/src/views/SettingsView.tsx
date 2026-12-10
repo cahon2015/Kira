@@ -312,7 +312,11 @@ function ModelsSection({ settings, update }: SectionProps) {
   // при выборе провайдера подгружаем его полный список моделей
   useEffect(() => { if (settings.provider) void fetchModels(settings.provider) }, [settings.provider])
 
-  const setProvider = (id: AIProviderId): void => update({ provider: id })
+  const setProvider = (id: AIProviderId): void => {
+    // Явный выбор карточки провайдера = он становится приоритетным мозгом.
+    // Иначе включённый preferLocal продолжал бы звать Ollama вместо выбранного.
+    update({ provider: id, ...(id !== 'ollama' ? { preferLocal: false } : {}) })
+  }
   const setProviderCfg = (id: AIProviderId, cfg: Partial<KiraSettings['providers'][AIProviderId]>): void => {
     update({ providers: { ...settings.providers, [id]: { ...settings.providers[id], ...cfg } } })
   }
