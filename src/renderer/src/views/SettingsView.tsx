@@ -64,7 +64,7 @@ const PROVIDERS: {
     id: 'llamacpp', name: 'Своя локальная (llama.cpp / LM Studio)', free: 'Полностью офлайн · без ключа', url: 'https://github.com/ggml-org/llama.cpp',
     needsKey: false,
     models: ['local-model'],
-    note: 'Твой собственный сервер на этом компьютере: llama.cpp, LM Studio или vLLM. Укажи адрес и модель — и Кира будет думать локально.'
+    note: 'Твой собственный сервер на этом компьютере: llama.cpp, LM Studio или vLLM. Укажи адрес и модель — и Ника будет думать локально.'
   }
   // Ollama (локальный офлайн-мозг) НАМЕРЕННО не в этом списке: у него отдельная
   // карточка OfflineBrainCard с НАСТОЯЩЕЙ загрузкой модели (прогресс, под железо).
@@ -628,7 +628,7 @@ function VoiceSection({ settings, update }: SectionProps) {
     setStatus(settings.ttsEngine === 'silero' && sileroReady ? 'Первый запуск загружает модель — подожди пару секунд…' : '')
     try {
       if (settings.ttsEngine === 'system') {
-        const u = new SpeechSynthesisUtterance('Привет! Меня зовут Кира. Я всегда на связи и готова помочь.')
+        const u = new SpeechSynthesisUtterance('Привет! Меня зовут Ника. Я всегда на связи и готова помочь.')
         const v = sysVoices.find((x) => x.name === settings.voiceName) ?? ruVoices[0]
         if (v) u.voice = v
         u.rate = settings.voiceRate
@@ -637,7 +637,7 @@ function VoiceSection({ settings, update }: SectionProps) {
         setStatus('')
         return
       }
-      const r = await kira.tts.synthesize('Привет! Меня зовут Кира. Приятно снова тебя слышать — я всегда рядом и готова помочь.')
+      const r = await kira.tts.synthesize('Привет! Меня зовут Ника. Приятно снова тебя слышать — я всегда рядом и готова помочь.')
       if (r.ok && r.audio) {
         const mime = r.format === 'wav' ? 'audio/wav' : 'audio/mpeg'
         const bytes = atob(r.audio)
@@ -986,7 +986,7 @@ function BehaviorSection({ settings, update }: SectionProps) {
         )}
 
         <div style={{ borderTop: '1px solid var(--border)', paddingTop: 18 }}>
-          <Toggle label="Слово-активатор «Кира»"
+          <Toggle label="Слово-активатор «Ника»"
             hint="В голосовом режиме Kira реагирует только на фразы, где ты назвал её по имени"
             checked={settings.wakeWordEnabled} onChange={(v) => update({ wakeWordEnabled: v })} />
         </div>
@@ -994,7 +994,7 @@ function BehaviorSection({ settings, update }: SectionProps) {
           <>
             <Field label="Слово активации">
               <input style={{ width: 220 }} value={settings.wakeWord}
-                onChange={(e) => update({ wakeWord: e.target.value.toLowerCase() })} placeholder="кира" />
+                onChange={(e) => update({ wakeWord: e.target.value.toLowerCase() })} placeholder="ника" />
             </Field>
             <div className="card" style={{ background: 'var(--bg-2)' }}>
               {wakeReady ? (

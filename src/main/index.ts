@@ -27,7 +27,7 @@ import { isMcpServerMode, startMcpServer } from './modules/mcp/server'
 // Голосовой ассистент обязан слышать и отвечать, ДАЖE когда поверх — полноэкранная
 // игра или другое окно полностью перекрывает Kira. Chromium по умолчанию считает
 // полностью перекрытое окно «скрытым» (native window occlusion) и тормозит его
-// рендерер: замолкает микрофонный AudioContext (Vosk перестаёт слышать «Кира»),
+// рендерер: замолкает микрофонный AudioContext (Vosk перестаёт слышать «Ника»),
 // не обрабатывается стрим ответа, не играет TTS — причём это происходит ДАЖE при
 // backgroundThrottling:false (тот флаг покрывает только сворачивание в трей, но не
 // перекрытие). Отключаем детект перекрытия и фоновые троттлы таймеров/рендерера,
@@ -68,7 +68,7 @@ function createWindow(): void {
     show: false,
     frame: false,
     backgroundColor: '#0a0a12',
-    title: 'Kira',
+    title: 'Ника',
     icon: iconPath(),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
@@ -218,7 +218,7 @@ if (!gotLock) {
     // единый AppUserModelID — Windows группирует все процессы Kira под одной
     // записью «Kira» с нашей эмблемой (а не набором «Electron»), и это же
     // управляет идентичностью уведомлений
-    app.setAppUserModelId('app.kira.assistant')
+    app.setAppUserModelId('app.nika.assistant')
 
     // разрешаем доступ к микрофону для голосового режима
     const { session } = require('electron') as typeof import('electron')

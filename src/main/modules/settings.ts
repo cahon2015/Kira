@@ -5,7 +5,7 @@ import { join, dirname } from 'path'
 import type { KiraSettings } from '../../shared/types'
 import { PERSONALITY_PRESETS } from '../../shared/personalityPresets'
 
-// дефолтная личность = пресет «Кира» (единый источник, чтобы на свежей
+// дефолтная личность = пресет «Ника» (единый источник, чтобы на свежей
 // установке подсвечивался активный пресет и не было рассинхрона текста)
 const DEFAULT_PERSONALITY = PERSONALITY_PRESETS[0].apply.personality
 
@@ -57,7 +57,7 @@ export const DEFAULT_SETTINGS: KiraSettings = {
   summonHotkey: 'Control+Shift+K',
   aiActionsHotkey: 'Control+Shift+A',
   wakeWordEnabled: false,
-  wakeWord: 'кира',
+  wakeWord: 'ника',
   proactiveEnabled: true,
   proactiveLevel: 'balanced',
   screenAssist: false,

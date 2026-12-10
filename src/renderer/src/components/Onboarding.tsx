@@ -180,7 +180,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
             <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 6 }}>
               <KiraEmblem size={150} state="idle" />
             </div>
-            <h1 style={{ fontSize: 26, fontWeight: 750 }}>Привет, я Kira</h1>
+            <h1 style={{ fontSize: 26, fontWeight: 750 }}>Привет, я Ника</h1>
             <p style={{ color: 'var(--text-1)', marginTop: 10, lineHeight: 1.6, maxWidth: 440, marginInline: 'auto' }}>
               Я твой личный ИИ-ассистент. Чтобы стать по-настоящему твоей, я хочу немного тебя узнать.
               Это займёт минуту, и я всё запомню.

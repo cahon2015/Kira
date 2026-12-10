@@ -55,13 +55,13 @@ const CATALOG: Array<Omit<BundledServer, 'entry' | 'available'>> = [
   {
     pkg: '@modelcontextprotocol/server-filesystem',
     title: 'Файлы и папки',
-    hint: 'Кира сможет искать, читать и раскладывать файлы в выбранной папке',
+    hint: 'Ника сможет искать, читать и раскладывать файлы в выбранной папке',
     argHint: 'Папка, к которой открыть доступ'
   },
   {
     pkg: '@modelcontextprotocol/server-memory',
     title: 'Общая память',
-    hint: 'Хранилище фактов, которым Кира может делиться с другими программами',
+    hint: 'Хранилище фактов, которым Ника может делиться с другими программами',
     argHint: ''
   }
 ]

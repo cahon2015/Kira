@@ -59,7 +59,7 @@ export function updateState(): UpdateState {
 function humanError(raw: string): string {
   const e = raw.toLowerCase()
   if (e.includes('app-update.yml') || e.includes('enoent')) {
-    return 'Эта копия Kira собрана без обновлений — скачай установщик с сайта.'
+    return 'Эта копия Ники собрана без обновлений — скачай установщик с сайта.'
   }
   if (e.includes('enotfound') || e.includes('econn') || e.includes('etimedout') || e.includes('network') || e.includes('getaddrinfo')) {
     return 'Нет связи с сервером обновлений. Проверь интернет.'
@@ -87,7 +87,7 @@ export async function checkForUpdate(silent = true): Promise<UpdateState> {
   if (!app.isPackaged) {
     // в разработке проверять нечего: версия берётся из package.json, и
     // обновление немедленно «нашлось бы» на каждом запуске
-    publish({ stage: 'idle', message: 'Обновления работают только в установленной Kira' })
+    publish({ stage: 'idle', message: 'Обновления работают только в установленной Нике' })
     return state
   }
   if (state.stage === 'downloading') return state

@@ -1,5 +1,5 @@
 /**
- * Diagnostics — самодиагностика Kira. «Кира, почему не работает голос?» →
+ * Diagnostics — самодиагностика Kira. «Ника, почему не работает голос?» →
  * проверяет подсистемы (Python, Silero, Vosk, семантика, офлайн-мозг, провайдер
  * ИИ, диск, интеграции) и честно говорит, что не так и как починить.
  */
@@ -107,8 +107,8 @@ export async function diagnose(topicText?: string): Promise<{ checks: DiagCheck[
     try {
       const { wakeWord } = await import('./ai/wakeword')
       const ok = await wakeWord.isAvailable()
-      checks.push({ name: 'Слово-активатор «Кира» (Vosk)', ok, detail: ok ? 'готов' : 'не установлен', fix: ok ? undefined : 'Настройки → Поведение → установить слово-активатор' })
-    } catch (e) { checks.push(checkFailed('Слово-активатор «Кира» (Vosk)', e)) }
+      checks.push({ name: 'Слово-активатор «Ника» (Vosk)', ok, detail: ok ? 'готов' : 'не установлен', fix: ok ? undefined : 'Настройки → Поведение → установить слово-активатор' })
+    } catch (e) { checks.push(checkFailed('Слово-активатор «Ника» (Vosk)', e)) }
     {
       const hasGroq = !!s.providers.groq.apiKey?.trim()
       let hasOfflineStt = false

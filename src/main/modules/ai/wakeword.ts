@@ -1,5 +1,5 @@
 /**
- * WakeWord manager — офлайн-детектор слова «Кира» через Vosk.
+ * WakeWord manager — офлайн-детектор слова «Ника» через Vosk.
  *
  * Аудио (PCM 16 kHz mono) приходит из renderer, пересылается в Python-сайдкар,
  * который локально распознаёт речь. Когда в тексте появляется слово-активатор —
@@ -143,12 +143,12 @@ class WakeWordManager {
       logger.warn('wake', msg.error ?? 'ошибка распознавания')
     } else if (msg.type === 'partial' || msg.type === 'final') {
       const text = (msg.text ?? '').toLowerCase()
-      const wake = (getSettings().wakeWord || 'кира').toLowerCase()
+      const wake = (getSettings().wakeWord || 'ника').toLowerCase()
       if (text.includes(wake) && Date.now() - this.lastDetect > 2500) {
         this.lastDetect = Date.now()
         const win = this.getWin?.()
         if (win && !win.isDestroyed()) win.webContents.send('wake:detected')
-        logger.action('wake', 'Услышала «Кира»')
+        logger.action('wake', 'Услышала «Ника»')
       }
     }
   }

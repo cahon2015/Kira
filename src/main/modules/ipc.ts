@@ -173,7 +173,7 @@ export function registerIpc(getWindow: () => BrowserWindow | null): void {
   ipcMain.handle('tts:silero-available', () => silero.isAvailable())
   ipcMain.handle('tts:python-check', () => silero.checkPython())
 
-  // Офлайн-активатор «Кира» (Vosk)
+  // Офлайн-активатор «Ника» (Vosk)
   ipcMain.handle('wake:available', () => wakeWord.isAvailable())
   ipcMain.handle('wake:start', () => wakeWord.start())
   ipcMain.handle('wake:stop', () => wakeWord.stop())

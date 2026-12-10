@@ -19,7 +19,7 @@ interface NavGroup { title: string; items: NavItem[] }
 
 const GROUPS: NavGroup[] = [
   {
-    title: 'Кира',
+    title: 'Ника',
     items: [
       { id: 'home', label: 'Командный центр', icon: Home },
       { id: 'chat', label: 'Диалог', icon: MessageSquare }

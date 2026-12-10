@@ -1,5 +1,5 @@
 {
-  "name": "kira",
+  "name": "nika",
   "version": "1.3.4",
   "description": "Kira — персональный ИИ-ассистент нового поколения для Windows",
   "main": "./out/main/index.js",
@@ -61,8 +61,8 @@
     "zustand": "^4.5.5"
   },
   "build": {
-    "appId": "app.kira.assistant",
-    "productName": "Kira",
+    "appId": "app.nika.assistant",
+    "productName": "Nika",
     "npmRebuild": false,
     "directories": {
       "output": "release",
@@ -98,15 +98,15 @@
       "installerHeaderIcon": "build/icon.ico",
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Kira",
+      "shortcutName": "Nika",
       "include": "build/installer.nsh"
     },
-    "artifactName": "Kira-Setup-${version}.${ext}",
+    "artifactName": "Nika-Setup-${version}.${ext}",
     "copyright": "Copyright © 2026 VirusAid (D3F0LT). Все права защищены.",
     "publish": [
       {
         "provider": "github",
-        "owner": "VirusAid",
+        "owner": "cahon2015",
         "repo": "Kira",
         "releaseType": "release"
       }

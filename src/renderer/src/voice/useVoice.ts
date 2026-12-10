@@ -58,7 +58,7 @@ export function useVoice() {
   const noiseFloorRef = useRef(0.006) // адаптивный уровень фонового шума
   const lastTypeRef = useRef(0) // время последнего нажатия клавиши (глушим микрофон при печати)
   const typeHandlerRef = useRef<(() => void) | null>(null)
-  const offlineWakeRef = useRef(false) // активен ли офлайн-детектор «Кира» (Vosk)
+  const offlineWakeRef = useRef(false) // активен ли офлайн-детектор «Ника» (Vosk)
   const scriptNodeRef = useRef<ScriptProcessorNode | null>(null)
   const wakeOffRef = useRef<(() => void) | null>(null)
   const verifyVoiceRef = useRef(false) // проверять ли, что говорит хозяин
@@ -250,7 +250,7 @@ export function useVoice() {
         let text = result.text
 
         if (settings?.wakeWordEnabled && !offlineWakeRef.current) {
-          const wake = (settings.wakeWord || 'кира').toLowerCase()
+          const wake = (settings.wakeWord || 'ника').toLowerCase()
           const idx = text.toLowerCase().indexOf(wake)
           if (idx === -1) { setVoiceState('listening'); return }
           text = text.slice(idx + wake.length).replace(/^[\s,.!?—-]+/, '').trim()
@@ -328,7 +328,7 @@ export function useVoice() {
     const typing = now - lastTypeRef.current < TYPING_SUPPRESS_MS
 
     if (s0 === 'listening') {
-      // в офлайн-режиме запись стартует только по слову «Кира» (Vosk), не по громкости
+      // в офлайн-режиме запись стартует только по слову «Ника» (Vosk), не по громкости
       if (loud && !typing && !offlineWakeRef.current) {
         if (!voiceStartRef.current) voiceStartRef.current = now
         if (now - voiceStartRef.current >= SPEECH_START_MS) beginRecording()
@@ -403,7 +403,7 @@ export function useVoice() {
         }
       }
 
-      // офлайн слово-активатор «Кира» через Vosk (если установлен и включён)
+      // офлайн слово-активатор «Ника» через Vosk (если установлен и включён)
       offlineWakeRef.current = false
       if (cfg?.wakeWordEnabled && (await kira.wake.available())) {
         offlineWakeRef.current = true

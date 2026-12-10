@@ -30,7 +30,7 @@ export function setQuitting(v: boolean): void {
 export function createTray(getWindow: () => BrowserWindow | null): void {
   if (tray) return
   tray = new Tray(trayIcon())
-  tray.setToolTip('Kira — персональный ассистент')
+  tray.setToolTip('Ника — персональный ассистент')
 
   const show = (): void => {
     const win = getWindow()
@@ -42,7 +42,7 @@ export function createTray(getWindow: () => BrowserWindow | null): void {
 
   const rebuildMenu = (): void => {
     const menu = Menu.buildFromTemplate([
-      { label: 'Открыть Kira', click: show },
+      { label: 'Открыть Нику', click: show },
       { type: 'separator' },
       {
         label: 'Голосовой режим',

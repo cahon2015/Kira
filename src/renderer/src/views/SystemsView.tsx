@@ -185,7 +185,7 @@ export function SystemsView() {
         <Brain size={16} style={{ color: 'var(--accent-text)', flexShrink: 0 }} />
         <span className="muted" style={{ fontSize: 12.5, lineHeight: 1.5 }}>
           Включение занимает пару минут и делается один раз. Если что-то не включается —
-          скажи Кире «почему не работает голос», и она сама разберётся.
+          скажи Нике «почему не работает голос», и она сама разберётся.
         </span>
       </div>
     </div>

@@ -122,7 +122,7 @@ class SpeakerManager {
       this.refLoaded = true
       writeFileSync(this.refFile(), JSON.stringify(avg))
       logger.info('speaker', `Голос хозяина обучен (${vecs.length} образцов)`)
-      return { ok: true, message: 'Готово! Kira запомнила твой голос.' }
+      return { ok: true, message: 'Готово! Ника запомнила твой голос.' }
     } catch (e) {
       return { ok: false, message: (e as Error).message }
     }

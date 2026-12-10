@@ -249,7 +249,7 @@ export interface KiraSettings {
   summonHotkey: string
   /** Горячая клавиша AI Actions по выделенному тексту, '' — выкл */
   aiActionsHotkey: string
-  /** Режим слова-активатора: реагировать только на фразы со словом «Кира» */
+  /** Режим слова-активатора: реагировать только на фразы со словом «Ника» */
   wakeWordEnabled: boolean
   /** Само слово активации */
   wakeWord: string

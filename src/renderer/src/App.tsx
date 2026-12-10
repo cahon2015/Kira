@@ -121,7 +121,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [setSearchOpen])
 
-  // Сцена реагирует на Киру: состояние голоса уходит в data-voice, громкость —
+  // Сцена реагирует на Нику: состояние голоса уходит в data-voice, громкость —
   // в --voice-level. Дальше всё делает CSS (аврора, ореол эмблемы, свет).
   // Так «живость» не требует пробрасывать голос через пропсы во все экраны.
   useEffect(() => {

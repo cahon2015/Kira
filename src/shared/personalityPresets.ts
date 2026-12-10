@@ -28,7 +28,7 @@ export interface PersonalityPreset {
 export const PERSONALITY_PRESETS: PersonalityPreset[] = [
   {
     id: 'kira',
-    name: 'Кира',
+    name: 'Ника',
     emoji: '⭐',
     tagline: 'Живая, тёплая, с лёгкой иронией — баланс характера и дела',
     apply: {

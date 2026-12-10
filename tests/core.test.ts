@@ -34,7 +34,7 @@ const t = (name: string, ok: boolean, extra = ''): void => {
 
 // === УРОВЕНЬ 1: Intent Parser — базовые ===
 const cases: Array<[string, string]> = [
-  ['Кира, открой браузер', 'open_browser'], ['открой хром', 'open_browser'],
+  ['Ника, открой браузер', 'open_browser'], ['открой хром', 'open_browser'],
   ['открой youtube.com', 'open_url'], ['зайди на github.com', 'open_url'],
   ['включи музыку', 'play_music'], ['поставь трек Believer', 'play_music'],
   ['включи фильм Интерстеллар', 'play_video'], ['пауза', 'media_pause'],
@@ -132,8 +132,8 @@ t('правильная команда работает как прежде', pa
 }
 t('очень длинный текст -> ai', parseIntent('открой браузер '.repeat(20), specs).kind === 'ai')
 {
-  const i = parseIntent('КИРА!!! Открой браузер!!!', specs)
-  t('КИРА + регистр + пунктуация', i.kind === 'local' && i.actionId === 'open_browser')
+  const i = parseIntent('НИКА!!! Открой браузер!!!', specs)
+  t('НИКА + регистр + пунктуация', i.kind === 'local' && i.actionId === 'open_browser')
 }
 {
   const i = parseIntent('открой браузер пожалуйста', specs)
@@ -179,7 +179,7 @@ import { PERSONALITY_PRESETS, detectPreset } from '../src/shared/personalityPres
   t('id пресетов уникальны', uniqueIds === PERSONALITY_PRESETS.length)
   const allValid = PERSONALITY_PRESETS.every((p) => p.name && p.emoji && p.tagline && p.apply.personality.length > 40 && p.apply.addressStyle)
   t('все пресеты заполнены (имя/эмодзи/промпт/обращение)', allValid)
-  t('detectPreset узнаёт «Кира» по промпту', detectPreset(PERSONALITY_PRESETS[0].apply.personality) === PERSONALITY_PRESETS[0].id)
+  t('detectPreset узнаёт «Ника» по промпту', detectPreset(PERSONALITY_PRESETS[0].apply.personality) === PERSONALITY_PRESETS[0].id)
   t('detectPreset на ручном тексте -> null', detectPreset('произвольный характер') === null)
 }
 
@@ -276,7 +276,7 @@ import { semanticIntent } from '../src/main/core/semanticIntent'
   // статичная фраза одинаково плохо слышала всех
   const hint = transcribeHint()
   t('подсказка распознавателю: знает имя ассистента и выученную фразу',
-    hint.includes('Кира') && hint.includes('врубай погромче звук'), '-> ' + hint.slice(0, 90))
+    hint.includes('Ника') && hint.includes('врубай погромче звук'), '-> ' + hint.slice(0, 90))
   t('подсказка распознавателю: не длиннее лимита Whisper', hint.length <= 380)
 
   // Индивидуальность: ядро запоминает не только форму команды, но и ЧТО именно

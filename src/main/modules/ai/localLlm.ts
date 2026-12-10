@@ -439,7 +439,7 @@ export async function pullModel(
     logger.info('local-llm', `Модель загружена: ${tag}`)
     forgetModelCache()
     adoptModel(tag)
-    return { ok: true, message: 'Готово — Kira теперь думает на твоём компьютере' }
+    return { ok: true, message: 'Готово — Ника теперь думает на твоём компьютере' }
   } catch (e) {
     return { ok: false, message: `Загрузка прервалась: ${(e as Error).message}` }
   }

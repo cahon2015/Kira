@@ -33,7 +33,7 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
         <div style={{ fontSize: 40 }}>⚠️</div>
         <h2 style={{ fontSize: 18, fontWeight: 700 }}>Интерфейс столкнулся с ошибкой</h2>
         <p className="muted" style={{ fontSize: 13, maxWidth: 420, textAlign: 'center', lineHeight: 1.6 }}>
-          Kira продолжает работать в фоне. Перезагрузи интерфейс — данные не потеряются.
+          Ника продолжает работать в фоне. Перезагрузи интерфейс — данные не потеряются.
         </p>
         <code style={{
           fontSize: 11.5, color: 'var(--err)', maxWidth: 480, overflow: 'hidden',

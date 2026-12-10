@@ -27,7 +27,7 @@ async function triggerAiActions(): Promise<void> {
   const r = await readSelection()
   if (!r.ok || !r.data) {
     const { Notification } = await import('electron')
-    new Notification({ title: 'Kira · AI Actions', body: 'Сначала выдели текст, затем нажми сочетание.' }).show()
+    new Notification({ title: 'Ника · AI Actions', body: 'Сначала выдели текст, затем нажми сочетание.' }).show()
     return
   }
   if (!win) return
