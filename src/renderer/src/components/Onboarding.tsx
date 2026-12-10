@@ -4,7 +4,7 @@
  * долговременную память + профиль, чтобы использовать в каждом разговоре.
  */
 import { useState, useEffect } from 'react'
-import { ArrowRight, ArrowLeft, Sparkles, Check, Download, Loader2, WifiOff } from 'lucide-react'
+import { ArrowRight, ArrowLeft, Sparkles, Check, Download, Loader2, WifiOff, Server, RefreshCw } from 'lucide-react'
 import { KiraEmblem } from './KiraEmblem'
 import { useAppStore } from '@/state/appStore'
 import { kira } from '@/api'
@@ -70,6 +70,10 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
   const [brain, setBrain] = useState<{ running: boolean; percent: number; status: string; done: boolean }>(
     { running: false, percent: 0, status: '', done: false }
   )
+  // свой локальный сервер (llama.cpp / LM Studio): адрес, модели, статус
+  const [custom, setCustom] = useState<{
+    url: string; model: string; models: string[]; connected: boolean; busy: boolean; result: string
+  }>({ url: 'http://127.0.0.1:8080', model: '', models: [], connected: false, busy: false, result: '' })
 
   useEffect(() => kira.local.onPullProgress((p) => setBrain((b) => ({ ...b, percent: p.percent, status: p.status }))), [])
 
@@ -77,6 +81,35 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
     setBrain({ running: true, percent: 0, status: 'подготовка…', done: false })
     const r = await kira.local.setup()
     setBrain({ running: false, percent: 100, status: r.message, done: r.ok })
+  }
+
+  /** Подключиться к своему OpenAI-совместимому серверу (llama.cpp / LM Studio). */
+  const connectCustom = async (): Promise<void> => {
+    if (!settings) return
+    const url = (custom.url || 'http://127.0.0.1:8080').trim()
+    setCustom((c) => ({ ...c, busy: true, result: 'проверяю…' }))
+    try {
+      // адрес должен попасть в настройки: список моделей main читает из них
+      await saveSettings({
+        ...settings,
+        providers: { ...settings.providers, llamacpp: { ...settings.providers.llamacpp, baseUrl: url } }
+      })
+      const models = await kira.ai.listModels('llamacpp')
+      if (models.length) {
+        setCustom((c) => ({
+          ...c, busy: false, connected: true, models,
+          model: c.model && models.includes(c.model) ? c.model : models[0],
+          result: `подключено · моделей: ${models.length}`
+        }))
+      } else {
+        setCustom((c) => ({
+          ...c, busy: false, connected: false,
+          result: 'сервер не ответил — запусти llama-server и проверь адрес'
+        }))
+      }
+    } catch {
+      setCustom((c) => ({ ...c, busy: false, connected: false, result: 'не удалось подключиться' }))
+    }
   }
 
   const isWelcome = step === -1
@@ -105,19 +138,28 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
     ].filter(Boolean).join('. ')
 
     const groqKey = (data.groqKey ?? '').trim()
+    // провайдеры собираем последовательно, чтобы ключ Groq и свой сервер не
+    // затирали друг друга (свой подключённый сервер - самый сильный выбор)
+    const nextProviders = { ...settings.providers }
+    if (groqKey) nextProviders.groq = { ...nextProviders.groq, apiKey: groqKey }
+    if (custom.connected) {
+      nextProviders.llamacpp = {
+        ...nextProviders.llamacpp,
+        baseUrl: (custom.url || 'http://127.0.0.1:8080').trim(),
+        model: custom.model || 'local-model'
+      }
+    }
     const next: KiraSettings = {
       ...settings,
       userName: (data.name || settings.userName).trim(),
       userProfile: profileParts,
       onboarded: true,
-      // офлайн-мозг настроен → он основной; иначе если дали ключ Groq — облако
-      // как основное (мгновенно работает), офлайн можно докачать позже в Настройках
-      preferLocal: brain.done ? true : groqKey ? false : settings.preferLocal,
-      // если пользователь вставил ключ Groq — сразу включаем его как провайдера
-      ...(groqKey ? {
-        provider: 'groq' as const,
-        providers: { ...settings.providers, groq: { ...settings.providers.groq, apiKey: groqKey } }
-      } : {})
+      // приоритет мозга: подключённый свой сервер (явный выбор) → скачанный
+      // офлайн-мозг → ключ Groq → как было
+      preferLocal: custom.connected ? false : brain.done ? true : groqKey ? false : settings.preferLocal,
+      ...(groqKey && !custom.connected ? { provider: 'groq' as const } : {}),
+      ...(custom.connected ? { provider: 'llamacpp' as const } : {}),
+      providers: nextProviders
     }
     await saveSettings(next)
     setSaving(false)
@@ -197,7 +239,43 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
                     )}
                   </div>
                   <div style={{ height: 1, background: 'var(--border)' }} />
-                  {/* Вариант 2 — облако (по желанию) */}
+                  {/* Вариант 2 — свой локальный сервер (llama.cpp / LM Studio / vLLM) */}
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontWeight: 700, marginBottom: 4 }}>
+                      <Server size={15} style={{ color: 'var(--accent-text)' }} /> Своя локальная модель (llama.cpp / LM Studio)
+                    </div>
+                    <span className="muted">Свой сервер уже стоит на этом компьютере? Укажи адрес — подключусь без скачиваний, без ключа и полностью локально.</span>
+                    <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
+                      <input
+                        style={{ flex: 1 }}
+                        placeholder="http://127.0.0.1:8080"
+                        value={custom.url}
+                        onChange={(e) => setCustom((c) => ({ ...c, url: e.target.value, connected: false }))}
+                      />
+                      <button className="btn btn-ghost press" disabled={custom.busy} onClick={() => void connectCustom()}>
+                        {custom.busy ? <Loader2 size={14} className="spin" /> : <RefreshCw size={14} />} Подключить
+                      </button>
+                    </div>
+                    {custom.connected && (
+                      <div style={{ marginTop: 8 }}>
+                        <label className="muted" style={{ display: 'block', marginBottom: 4, fontSize: 11 }}>Модель</label>
+                        <select
+                          style={{ width: '100%', padding: '8px 10px', borderRadius: 8, background: 'var(--bg-2)', color: 'var(--text-1)', border: '1px solid var(--border)' }}
+                          value={custom.model}
+                          onChange={(e) => setCustom((c) => ({ ...c, model: e.target.value }))}
+                        >
+                          {custom.models.map((m) => <option key={m} value={m}>{m}</option>)}
+                        </select>
+                      </div>
+                    )}
+                    {custom.result && (
+                      <div style={{ marginTop: 6, fontSize: 11.5, color: custom.connected ? '#22c55e' : 'var(--err)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                        {custom.connected && <Check size={13} />} {custom.result}
+                      </div>
+                    )}
+                  </div>
+                  <div style={{ height: 1, background: 'var(--border)' }} />
+                  {/* Вариант 3 — облако (по желанию) */}
                   <div>
                     <div style={{ fontWeight: 700, marginBottom: 4 }}>☁️ Облако (по желанию) — мгновенно, ключ за минуту</div>
                     <span className="muted">Не хочешь ждать загрузку? Добавь бесплатный ключ Groq: открой <button className="btn-link" style={{ color: 'var(--accent)', textDecoration: 'underline' }}
