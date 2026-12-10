@@ -96,6 +96,14 @@ export function resolveEndpoint(providerId?: AIProviderId): ProviderEndpoint {
         // деле, и берём его.
         model: localModelName(cfg.model || '')
       }
+    case 'llamacpp':
+      // Свой OpenAI-совместимый сервер на машине пользователя
+      // (llama.cpp llama-server, LM Studio, vLLM). Ключ не нужен.
+      return {
+        url: `${(cfg.baseUrl || 'http://127.0.0.1:8080').replace(/\/$/, '')}/v1/chat/completions`,
+        headers: {},
+        model: cfg.model || 'local-model'
+      }
     case 'groq':
       return {
         url: 'https://api.groq.com/openai/v1/chat/completions',
@@ -315,11 +323,12 @@ export function candidateProviders(): AIProviderId[] {
   const s = getSettings()
   // офлайн-мозг в приоритете: локальный Ollama первым, облако — как запас
   const order: AIProviderId[] = s.preferLocal ? ['ollama'] : [s.provider]
-  const rest: AIProviderId[] = ['groq', 'gemini', 'openrouter', 'deepseek', 'claude', 'glm']
+  const rest: AIProviderId[] = ['llamacpp', 'groq', 'gemini', 'openrouter', 'deepseek', 'claude', 'glm']
   for (const p of rest) {
     if (order.includes(p)) continue
     const cfg = s.providers[p]
-    if (cfg.apiKey && cfg.apiKey.trim()) order.push(p)
+    // локальным серверам (свой llama.cpp, как и Ollama) ключ не нужен
+    if (p === 'llamacpp' || (cfg.apiKey && cfg.apiKey.trim())) order.push(p)
   }
   if (!order.includes(s.provider)) order.push(s.provider)
   return order
@@ -373,6 +382,13 @@ export async function listProviderModels(providerId: AIProviderId): Promise<stri
     if (providerId === 'glm') {
       if (!key) return []
       const r = await fetch('https://api.z.ai/api/paas/v4/models', { headers: { Authorization: `Bearer ${key}` } })
+      const j = (await r.json()) as { data?: unknown[] }
+      return ids(j.data ?? [], (m) => m.id)
+    }
+    if (providerId === 'llamacpp') {
+      // llama.cpp / LM Studio / vLLM отдают стандартный /v1/models
+      const base = (cfg.baseUrl || 'http://127.0.0.1:8080').replace(/\/$/, '')
+      const r = await fetch(`${base}/v1/models`)
       const j = (await r.json()) as { data?: unknown[] }
       return ids(j.data ?? [], (m) => m.id)
     }

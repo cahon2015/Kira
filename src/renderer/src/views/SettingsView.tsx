@@ -59,6 +59,12 @@ const PROVIDERS: {
     needsKey: true,
     models: ['glm-5.2', 'glm-5', 'glm-5-turbo', 'glm-4.7-flash', 'glm-4.6'],
     note: 'Сильный и недорогой, особенно хорош в коде. Есть и бесплатный вариант.'
+  },
+  {
+    id: 'llamacpp', name: 'Своя локальная (llama.cpp / LM Studio)', free: 'Полностью офлайн · без ключа', url: 'https://github.com/ggml-org/llama.cpp',
+    needsKey: false,
+    models: ['local-model'],
+    note: 'Твой собственный сервер на этом компьютере: llama.cpp, LM Studio или vLLM. Укажи адрес и модель — и Кира будет думать локально.'
   }
   // Ollama (локальный офлайн-мозг) НАМЕРЕННО не в этом списке: у него отдельная
   // карточка OfflineBrainCard с НАСТОЯЩЕЙ загрузкой модели (прогресс, под железо).
@@ -366,6 +372,16 @@ function ModelsSection({ settings, update }: SectionProps) {
                       <label className="muted" style={{ display: 'block', marginBottom: 5 }}>API-ключ</label>
                       <input type="password" style={{ width: '100%' }} placeholder="Вставь ключ сюда"
                         value={cfg.apiKey ?? ''} onChange={(e) => setProviderCfg(p.id, { apiKey: e.target.value })} />
+                    </div>
+                  )}
+                  {p.id === 'llamacpp' && (
+                    <div>
+                      <label className="muted" style={{ display: 'block', marginBottom: 5 }}>Адрес сервера (OpenAI-совместимый)</label>
+                      <input style={{ width: '100%' }} placeholder="http://127.0.0.1:8080"
+                        value={cfg.baseUrl ?? ''} onChange={(e) => setProviderCfg(p.id, { baseUrl: e.target.value })} />
+                      <div className="muted" style={{ fontSize: 11, marginTop: 4 }}>
+                        llama.cpp: запусти llama-server с --port 8080 · LM Studio: Developer → Start server (порт 1234)
+                      </div>
                     </div>
                   )}
                   <div>

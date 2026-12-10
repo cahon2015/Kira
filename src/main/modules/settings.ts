@@ -22,6 +22,9 @@ export const DEFAULT_SETTINGS: KiraSettings = {
     // подбирается под железо (recommendModel); setupBrain перезапишет этот тег на
     // фактически скачанный. 8B — разумный дефолт-плейсхолдер до автоподбора.
     ollama: { model: 'qwen3:8b', baseUrl: 'http://localhost:11434' },
+    // Своя локальная модель через OpenAI-совместимый сервер на компьютере
+    // пользователя (llama.cpp llama-server, LM Studio, vLLM). Ключ не нужен.
+    llamacpp: { model: 'local-model', baseUrl: 'http://127.0.0.1:8080' },
     // llama-3.3-70b-versatile снят с Groq (deprecated) → gpt-oss-120b (актуальная
     // рекомендованная Groq модель, бесплатный tier). Whisper для STT остаётся.
     groq: { model: 'openai/gpt-oss-120b', apiKey: '' },
