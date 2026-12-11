@@ -263,6 +263,18 @@ const api = {
     global: (query: string) => invoke('search:global', query)
   },
 
+  code: {
+    status: () => invoke('code:status'),
+    attach: () => invoke('code:attach'),
+    start: (cwd: string) => invoke('code:start', cwd),
+    input: (data: string) => invoke('code:input', data),
+    resize: (cols: number, rows: number) => invoke('code:resize', { cols, rows }),
+    stop: () => invoke('code:stop'),
+    onData: (cb: (chunk: string) => void) => on('code:data', (...a: unknown[]) => cb(String(a[0]))),
+    onExit: (cb: (info: { code: number | null; cwd: string }) => void) =>
+      on('code:exit', (...a: unknown[]) => cb(a[0] as { code: number | null; cwd: string }))
+  },
+
   window: {
     minimize: () => invoke('window:minimize'),
     maximize: () => invoke('window:maximize'),

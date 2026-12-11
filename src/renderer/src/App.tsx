@@ -23,6 +23,7 @@ import { ExtensionsView } from '@/views/ExtensionsView'
 import { SystemsView } from '@/views/SystemsView'
 import { SettingsView } from '@/views/SettingsView'
 import { LogsView } from '@/views/LogsView'
+import { CodeView } from '@/views/CodeView'
 import { useAppStore } from '@/state/appStore'
 import { useChatStore } from '@/state/chatStore'
 import { useLogStore, useMemoryStore, useProjectStore, useProtocolStore, useAutomationStore, useAbilityStore } from '@/state/dataStores'
@@ -195,6 +196,7 @@ export default function App() {
             {view === 'systems' && <SystemsView />}
             {view === 'settings' && <SettingsView />}
             {view === 'logs' && <LogsView />}
+            {view === 'code' && <CodeView />}
           </div>
         </main>
         {rightPanelOpen && <RightPanel />}

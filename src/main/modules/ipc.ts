@@ -7,6 +7,7 @@ import { join } from 'path'
 import { db } from './db'
 import { newId } from './ids'
 import { logger } from './logger'
+import * as codeTerm from './terminal'
 import { reportFault, clearFault, listFaults } from './faults'
 import { getSettings, saveSettings } from './settings'
 import { handleChatRequest, abortRequest, confirmAction, generateChatTitle } from './ai/chat'
@@ -761,4 +762,15 @@ export function registerIpc(getWindow: () => BrowserWindow | null): void {
     win.isMaximized() ? win.unmaximize() : win.maximize()
   })
   ipcMain.handle('window:close', () => getWindow()?.close())
+
+  // ─── Встроенный OpenCode (вкладка «Кодер») ──────────────────────────────
+  codeTerm.initTerminal(getWindow)
+  ipcMain.handle('code:status', () => codeTerm.status())
+  ipcMain.handle('code:attach', () => codeTerm.attach())
+  ipcMain.handle('code:start', (_e, dir: string) => codeTerm.startSession(String(dir)))
+  ipcMain.handle('code:input', (_e, data: string) => { codeTerm.input(String(data)) })
+  ipcMain.handle('code:resize', (_e, size: { cols: number; rows: number }) => {
+    codeTerm.resize(Number(size?.cols) || 0, Number(size?.rows) || 0)
+  })
+  ipcMain.handle('code:stop', () => { codeTerm.stopSession(); return { ok: true } })
 }

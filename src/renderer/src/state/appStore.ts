@@ -5,7 +5,7 @@ import type { KiraSettings, SystemStats } from '@shared/types'
 
 export type ViewId =
   | 'home' | 'chat' | 'projects' | 'protocols' | 'abilities' | 'memory'
-  | 'files' | 'automation' | 'integrations' | 'extensions' | 'systems' | 'settings' | 'logs'
+  | 'files' | 'automation' | 'code' | 'integrations' | 'extensions' | 'systems' | 'settings' | 'logs'
 
 interface PendingConfirm {
   confirmId: string

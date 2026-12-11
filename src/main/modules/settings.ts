@@ -69,6 +69,7 @@ export const DEFAULT_SETTINGS: KiraSettings = {
   userProfile: '',
   floatingOrb: true,
   knowledgeFolder: '',
+  codeProjectFolder: '',
   obsidianVault: '',
   notionToken: '',
   googleClientId: '',

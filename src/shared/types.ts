@@ -276,6 +276,8 @@ export interface KiraSettings {
   floatingOrb: boolean
   /** Папка с документами для локальной базы знаний (RAG) */
   knowledgeFolder: string
+  /** Последняя папка проекта во вкладке «Кодер» (встроенный OpenCode) */
+  codeProjectFolder: string
   /** Интеграции */
   obsidianVault: string // путь к хранилищу Obsidian (папка с .md)
   notionToken: string // internal integration token Notion

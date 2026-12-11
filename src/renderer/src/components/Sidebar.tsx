@@ -10,6 +10,7 @@ import {
   Blocks,
   Home, MessageSquare, FolderKanban, Zap, Brain,
   HardDrive, Clock, Settings, ScrollText, Mic, MicOff, Activity, Plug, Sparkles
+  , Terminal
 } from 'lucide-react'
 import { useAppStore, type ViewId } from '@/state/appStore'
 import type { VoiceState } from '@/voice/useVoice'
@@ -38,7 +39,8 @@ const GROUPS: NavGroup[] = [
     items: [
       { id: 'abilities', label: 'Навыки', icon: Sparkles },
       { id: 'protocols', label: 'Сценарии', icon: Zap },
-      { id: 'automation', label: 'Расписание', icon: Clock }
+      { id: 'automation', label: 'Расписание', icon: Clock },
+      { id: 'code', label: 'Кодер', icon: Terminal }
     ]
   },
   {

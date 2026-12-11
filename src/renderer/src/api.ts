@@ -249,6 +249,16 @@ interface KiraBridge {
     pickFolder: () => Promise<string | null>
   }
   search: { global: (query: string) => Promise<SearchResult[]> }
+  code: {
+    status: () => Promise<{ cliPath: string | null; running: boolean; cwd: string; buffer: string }>
+    attach: () => Promise<{ cliPath: string | null; running: boolean; cwd: string; buffer: string }>
+    start: (cwd: string) => Promise<{ ok: boolean; message: string }>
+    input: (data: string) => Promise<void>
+    resize: (cols: number, rows: number) => Promise<void>
+    stop: () => Promise<{ ok: boolean }>
+    onData: (cb: (chunk: string) => void) => () => void
+    onExit: (cb: (info: { code: number | null; cwd: string }) => void) => () => void
+  }
   window: {
     minimize: () => Promise<void>
     maximize: () => Promise<void>
